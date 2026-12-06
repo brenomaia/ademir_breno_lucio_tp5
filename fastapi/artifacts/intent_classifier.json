@@ -1,0 +1,17 @@
+{
+  "source": "eda/eda_tp4.ipynb",
+  "seed": 42,
+  "dataset_sha256": "b06a9cde84da65db388bd964d75f88ee1eed96607cf75d0c35f09c3f11bf8bea",
+  "scikit-learn": "1.9.0",
+  "joblib": "1.5.3",
+  "train_samples": 6776,
+  "test_samples": 1693,
+  "classes": [
+    "billing inquiry",
+    "cancellation request",
+    "product inquiry",
+    "refund request",
+    "technical issue"
+  ],
+  "test_accuracy": 0.19137625516834023
+}

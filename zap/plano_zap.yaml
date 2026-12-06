@@ -1,0 +1,31 @@
+env:
+  contexts:
+    - name: tp3-api
+      urls: ["http://host.docker.internal:8000"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: openapi
+    parameters:
+      apiUrl: http://host.docker.internal:8000/openapi.json
+      targetUrl: http://host.docker.internal:8000
+  - type: spider
+    parameters:
+      context: tp3-api
+      url: http://host.docker.internal:8000/docs
+      maxDuration: 1
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: relatorio_zap_tp3
+      reportTitle: "ZAP - scan passivo API TP3"
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: relatorio_zap_tp3
